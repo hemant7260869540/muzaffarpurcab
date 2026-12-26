@@ -9,6 +9,7 @@ export default async function handler(req, res) {
   }
 
   try {
+    const rawBody = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
     const {
       fullName = "",
       mobile = "",
@@ -21,14 +22,14 @@ export default async function handler(req, res) {
       travellingTime = "",
       returnDate = "",
       aiSource = "",
-    } = req.body || {};
+    } = rawBody;
 
     if (!fullName || !mobile || !pickupLocation || !travellingDate || !cabType) {
       return res.status(400).json({ error: "Missing required booking fields" });
     }
 
     const fromEmail = process.env.RESEND_FROM_EMAIL || "Muzaffarpurcab <onboarding@resend.dev>";
-    const toEmail = process.env.BOOKING_TO_EMAIL || "Muzaffarpurcab9597@gmail.com";
+    const toEmail = (process.env.BOOKING_TO_EMAIL || "muzaffarpurcab9597@gmail.com").trim().toLowerCase();
 
     const htmlBody = `
       <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e2dada;border-top:4px solid #FF0000;border-radius:6px;padding:20px;">
@@ -38,7 +39,7 @@ export default async function handler(req, res) {
           <tr><td style="padding:8px;border:1px solid #eee;"><strong>Mobile</strong></td><td style="padding:8px;border:1px solid #eee;"><a href="tel:${escapeHtml(mobile)}">${escapeHtml(mobile)}</a></td></tr>
           <tr><td style="padding:8px;border:1px solid #eee;"><strong>Trip Type</strong></td><td style="padding:8px;border:1px solid #eee;">${escapeHtml(bookingType)}</td></tr>
           <tr><td style="padding:8px;border:1px solid #eee;"><strong>Pickup Location</strong></td><td style="padding:8px;border:1px solid #eee;">${escapeHtml(pickupLocation)}</td></tr>
-          ${bookingType === "City Tour" && localPackage ? `<tr><td style="padding:8px;border:1px solid #eee;"><strong>Local Package</strong></td><td style="padding:8px;border:1px solid #eee;">${escapeHtml(localPackage)}</td></tr>` : ""}
+          ${localPackage ? `<tr><td style="padding:8px;border:1px solid #eee;"><strong>Local Package</strong></td><td style="padding:8px;border:1px solid #eee;">${escapeHtml(localPackage)}</td></tr>` : ""}
           ${dropLocation ? `<tr><td style="padding:8px;border:1px solid #eee;"><strong>Drop / Destination</strong></td><td style="padding:8px;border:1px solid #eee;">${escapeHtml(dropLocation)}</td></tr>` : ""}
           <tr><td style="padding:8px;border:1px solid #eee;"><strong>Cab Type</strong></td><td style="padding:8px;border:1px solid #eee;">${escapeHtml(cabType)}</td></tr>
           <tr><td style="padding:8px;border:1px solid #eee;"><strong>Pickup Date &amp; Time</strong></td><td style="padding:8px;border:1px solid #eee;">${escapeHtml(travellingDate)} ${escapeHtml(travellingTime)}</td></tr>

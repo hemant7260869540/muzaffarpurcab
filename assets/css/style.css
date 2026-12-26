@@ -157,6 +157,44 @@ p {
   background-color: #222222;
 }
 
+.booking-action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-whatsapp-submit {
+  background-color: #15803D;
+  color: var(--bg-white);
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 15px;
+  min-height: 46px;
+}
+
+.btn-whatsapp-submit:hover {
+  background-color: #116630;
+}
+
+.btn-navy-submit {
+  background-color: var(--navy);
+  color: var(--bg-white);
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 15px;
+  min-height: 46px;
+}
+
+.btn-navy-submit:hover {
+  background-color: #001F40;
+}
+
+.btn-whatsapp-submit:disabled,
+.btn-navy-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
 .btn-outline-navy {
   background: transparent;
   color: var(--navy);
@@ -1590,6 +1628,9 @@ p {
   .form-control {
     min-height: 44px;
     font-size: 15px;
+  }
+  .booking-action-row {
+    grid-template-columns: 1fr;
   }
   .quick-hub-chip {
     min-height: 36px;

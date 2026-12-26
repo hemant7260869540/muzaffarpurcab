@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=3" />
+  <link rel="stylesheet" href="assets/css/style.css?v=4" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -170,7 +170,10 @@
             </select>
           </div>
 
-          <button type="submit" id="bookingSubmitBtn" class="btn btn-black">Book One-Way Cab on WhatsApp</button>
+          <div class="booking-action-row">
+            <button type="submit" id="bookingSubmitBtn" data-channel="whatsapp" class="btn btn-whatsapp-submit">Book One-Way on WhatsApp</button>
+            <button type="submit" id="bookingEmailBtn" data-channel="email" class="btn btn-navy-submit">Send Booking on Email</button>
+          </div>
           <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -216,6 +219,6 @@
     <a href="https://wa.me/919092709597?text=Hello%20Muzaffarpurcab%2C%20mujhe%20Patna%20Airport%20cab%20book%20karni%20hai." target="_blank" rel="noopener" class="floating-btn wa" title="Chat on WhatsApp" aria-label="Chat on WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.26.62.88 2.14.96 2.3.08.16.13.35.02.56-.11.21-.16.34-.32.52-.16.18-.34.4-.49.54-.16.16-.33.33-.14.65.19.32.85 1.4 1.82 2.27 1.25 1.11 2.31 1.46 2.63 1.62.32.16.51.14.7-.08.19-.22.81-.94 1.03-1.26.22-.32.43-.27.72-.16.29.11 1.85.87 2.17 1.03.32.16.53.24.61.37.08.13.08.76-.16 1.44z"/></svg></a>
     <a href="tel:+919092709597" class="floating-btn call" title="Call +91-9092709597" aria-label="Call +91-9092709597"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg></a>
   </div>
-  <script src="assets/js/main.js?v=3"></script>
+  <script src="assets/js/main.js?v=4"></script>
 </body>
 </html>

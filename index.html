@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=3" />
+  <link rel="stylesheet" href="assets/css/style.css?v=4" />
     <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -329,7 +329,10 @@
             </select>
           </div>
 
-          <button type="submit" id="bookingSubmitBtn" class="btn btn-black">Book One-Way Cab on WhatsApp</button>
+          <div class="booking-action-row">
+            <button type="submit" id="bookingSubmitBtn" data-channel="whatsapp" class="btn btn-whatsapp-submit">Book One-Way on WhatsApp</button>
+            <button type="submit" id="bookingEmailBtn" data-channel="email" class="btn btn-navy-submit">Send Booking on Email</button>
+          </div>
           <div class="cro-reassurance">⚡ Confirmation in 2 mins &bull; No advance needed &bull; Direct local desk</div>
           <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
         </form>
@@ -1175,6 +1178,6 @@
     <a href="tel:+919092709597" class="floating-btn call" title="Call +91-9092709597" aria-label="Call +91-9092709597"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg></a>
   </div>
 
-  <script src="assets/js/main.js?v=3"></script>
+  <script src="assets/js/main.js?v=4"></script>
 </body>
 </html>

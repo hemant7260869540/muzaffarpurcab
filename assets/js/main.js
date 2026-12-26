@@ -74,6 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const returnDateGroup = document.getElementById("returnDateGroup");
   const returnDateInput = document.getElementById("returnDate");
   const submitBtn = document.getElementById("bookingSubmitBtn");
+  const emailBtn = document.getElementById("bookingEmailBtn");
 
   function syncFormByTripType() {
     if (!enquiryForm) return;
@@ -113,8 +114,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (submitBtn) {
         submitBtn.textContent =
           trip === "Outstation"
-            ? "Book Outstation Cab on WhatsApp"
-            : "Book Round-Trip Cab on WhatsApp";
+            ? "Book Outstation on WhatsApp"
+            : "Book Round-Trip on WhatsApp";
       }
     } else {
       // One-Way
@@ -130,7 +131,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (localPackageInput) localPackageInput.required = false;
       if (returnDateGroup) returnDateGroup.style.display = "none";
       if (returnDateInput) returnDateInput.required = false;
-      if (submitBtn) submitBtn.textContent = "Book One-Way Cab on WhatsApp";
+      if (submitBtn) submitBtn.textContent = "Book One-Way on WhatsApp";
+    }
+    if (emailBtn && !emailBtn.disabled) {
+      emailBtn.textContent = "Send Booking on Email";
     }
   }
 
@@ -153,8 +157,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     syncFormByTripType();
 
-    enquiryForm.addEventListener("submit", (e) => {
+    enquiryForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const channel = e.submitter?.getAttribute("data-channel") || "whatsapp";
 
       const fullName = (
         document.getElementById("fullName")?.value ||
@@ -217,33 +222,73 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const waUrl = `https://wa.me/919092709597?text=${encodeURIComponent(whatsappLines.join("\n"))}`;
 
-      // Send booking email via Vercel Serverless Function (/api/send-booking)
-      if (window.location.protocol.startsWith("http")) {
-        fetch("/api/send-booking", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          keepalive: true,
-          body: JSON.stringify({
-            fullName,
-            mobile,
-            bookingType,
-            pickupLocation,
-            dropLocation: needsDrop ? dropLocation : "",
-            localPackage: bookingType === "City Tour" ? localPackage : "",
-            cabType,
-            travellingDate,
-            travellingTime,
-            returnDate: bookingType === "Round-Way" || bookingType === "Outstation" ? returnDate : "",
-            aiSource: detectedAi,
-          }),
-        }).catch(() => {});
+      if (channel === "email") {
+        if (!window.location.protocol.startsWith("http")) {
+          if (formStatus) {
+            formStatus.className = "form-status error";
+            formStatus.textContent = "Email booking works on the live website. Please use WhatsApp or Call +91-9092709597.";
+          }
+          return;
+        }
+
+        const originalText = emailBtn ? emailBtn.textContent : "Send Booking on Email";
+        if (emailBtn) {
+          emailBtn.disabled = true;
+          emailBtn.textContent = "Sending Email...";
+        }
+
+        try {
+          const resp = await fetch("/api/send-booking", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              fullName,
+              mobile,
+              bookingType,
+              pickupLocation,
+              dropLocation: needsDrop ? dropLocation : "",
+              localPackage: bookingType === "City Tour" ? localPackage : "",
+              cabType,
+              travellingDate,
+              travellingTime,
+              returnDate: bookingType === "Round-Way" || bookingType === "Outstation" ? returnDate : "",
+              aiSource: detectedAi,
+            }),
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) {
+            throw new Error(data.error || "Unable to send booking email");
+          }
+
+          if (formStatus) {
+            formStatus.className = "form-status success";
+            formStatus.innerHTML =
+              `<strong>Booking Email Sent, ${fullName}!</strong><br>` +
+              `<span style="font-weight:400;">Sent to Muzaffarpurcab9597@gmail.com &bull; ${bookingType} &bull; ${cabType} &bull; ${travellingDate} ${travellingTime || ""}</span><br>` +
+              `<a href="tel:+919092709597" style="display:inline-block;margin-top:6px;text-decoration:underline;color:#002D5B;font-weight:700;">Call Now (+91-9092709597)</a>`;
+          }
+        } catch (err) {
+          if (formStatus) {
+            formStatus.className = "form-status error";
+            formStatus.innerHTML =
+              `<strong>Email failed to send.</strong> Please book via ` +
+              `<a href="${waUrl}" target="_blank" rel="noopener" style="text-decoration:underline;color:#146C2E;font-weight:700;">WhatsApp</a> or ` +
+              `<a href="tel:+919092709597" style="text-decoration:underline;color:#002D5B;font-weight:700;">Call +91-9092709597</a>.`;
+          }
+        } finally {
+          if (emailBtn) {
+            emailBtn.disabled = false;
+            emailBtn.textContent = originalText;
+          }
+        }
+        return;
       }
 
       if (formStatus) {
         formStatus.className = "form-status success";
         formStatus.innerHTML =
-          `<strong>Booking Sent, ${fullName}!</strong><br>` +
-          `<span style="font-weight:400;">${bookingType} • ${cabType} • ${travellingDate} ${travellingTime || ""}</span><br>` +
+          `<strong>Opening WhatsApp, ${fullName}!</strong><br>` +
+          `<span style="font-weight:400;">${bookingType} &bull; ${cabType} &bull; ${travellingDate} ${travellingTime || ""}</span><br>` +
           `<a href="${waUrl}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;text-decoration:underline;color:#146C2E;font-weight:700;">Open WhatsApp (+91-9092709597)</a> &bull; ` +
           `<a href="tel:+919092709597" style="text-decoration:underline;color:#002D5B;font-weight:700;">Call Now</a>`;
       }

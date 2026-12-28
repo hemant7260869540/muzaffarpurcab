@@ -338,12 +338,12 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const cabPricing = {
-    "Hatchback / Mini Cab (Swift, WagonR)": { rate: 11, bhatta: 300, local: { "4hr": 950, "8hr": 1500, "12hr": 2100 }, oneWayBase: 350 },
-    "Sedan (Dzire, Etios, Amaze)": { rate: 12, bhatta: 300, local: { "4hr": 1100, "8hr": 1700, "12hr": 2400 }, oneWayBase: 350 },
-    "SUV / MUV (Ertiga, Scorpio)": { rate: 15, bhatta: 300, local: { "4hr": 1500, "8hr": 2300, "12hr": 3200 }, oneWayBase: 550 },
-    "Premium SUV (Innova Crysta)": { rate: 18, bhatta: 400, local: { "4hr": 1950, "8hr": 2900, "12hr": 4000 }, oneWayBase: 850 },
-    "12-Seater Tempo Traveller": { rate: 26, bhatta: 500, local: { "4hr": 3800, "8hr": 5500, "12hr": 7200 }, oneWayBase: 1400 },
-    "17-Seater Tempo Traveller": { rate: 30, bhatta: 500, local: { "4hr": 4600, "8hr": 6800, "12hr": 8800 }, oneWayBase: 1700 }
+    "Hatchback / Mini Cab (Swift, WagonR)": { rate: 11, bhatta: 300, local: { "4hr": 1200, "8hr": 1750, "12hr": 2350 }, oneWayBase: 575 },
+    "Sedan (Dzire, Etios, Amaze)": { rate: 12, bhatta: 300, local: { "4hr": 1350, "8hr": 1950, "12hr": 2700 }, oneWayBase: 600 },
+    "SUV / MUV (Ertiga, Scorpio)": { rate: 15, bhatta: 300, local: { "4hr": 1750, "8hr": 2600, "12hr": 3500 }, oneWayBase: 850 },
+    "Premium SUV (Innova Crysta)": { rate: 18, bhatta: 400, local: { "4hr": 2200, "8hr": 3200, "12hr": 4300 }, oneWayBase: 1150 },
+    "12-Seater Tempo Traveller": { rate: 26, bhatta: 500, local: { "4hr": 4100, "8hr": 5800, "12hr": 7500 }, oneWayBase: 1700 },
+    "17-Seater Tempo Traveller": { rate: 30, bhatta: 500, local: { "4hr": 4900, "8hr": 7100, "12hr": 9100 }, oneWayBase: 2000 }
   };
 
   function updateFareEstimate() {
